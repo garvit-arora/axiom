@@ -1,0 +1,62 @@
+services:
+  - type: web
+    name: axiom-control-plane
+    runtime: docker
+    plan: free
+    region: singapore
+    repo: https://github.com/garvit-arora/axiom
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./infrastructure/docker/api.Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: MONGODB_DATABASE
+        value: axiom
+      - key: ARTIFACT_ROOT
+        value: ./artifacts
+      - key: WORKSPACE_ROOT
+        value: /tmp/axiom-workspaces
+      - key: EXECUTION_BACKEND
+        value: github_actions
+      - key: MAX_CONCURRENT_JOBS
+        value: "2"
+      - key: JOB_TIMEOUT_SECONDS
+        value: "1800"
+      - key: SOLVER_TIMEOUT_MS
+        value: "5000"
+      - key: LLM_PROVIDER
+        value: tinker
+      - key: LLM_MODEL
+        value: thinkingmachines/Inkling-Small:peft:262144:sampling-nvfp4
+      - key: LLM_BASE_URL
+        value: https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1
+      - key: MONGODB_URI
+        sync: false
+      - key: TINKER_API_KEY
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_OWNER
+        value: garvit-arora
+      - key: GITHUB_REPOSITORY
+        value: axiom
+      - key: GITHUB_WORKFLOW_FILE
+        value: axiom-remote.yml
+      - key: GITHUB_REF
+        value: main
+

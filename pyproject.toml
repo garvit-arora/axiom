@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "axiom-benchmark-compiler"
+version = "0.1.0"
+description = "Contract-driven software engineering benchmark compiler"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "uvicorn[standard]>=0.34,<1",
+  "lark>=1.2,<2",
+  "networkx>=3.4,<4",
+  "z3-solver>=4.13,<5",
+  "pymongo>=4.11,<5",
+  "firebase-admin>=6.6,<8",
+  "typer>=0.15,<1",
+  "structlog>=25.1,<26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "pytest-asyncio>=0.25,<1", "httpx>=0.28,<1", "ruff>=0.9,<1"]
+
+[project.scripts]
+axiom = "axiom_engine.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["engine/axiom_engine", "services/api/axiom_api"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+

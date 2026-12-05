@@ -1,0 +1,39 @@
+name: Axiom Remote Execution
+
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: Safe Axiom CLI operation
+        required: true
+        type: choice
+        options:
+          - doctor
+          - harbor-smoke
+
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]" "harbor==0.25.*"
+      - name: Axiom doctor
+        if: inputs.command == 'doctor'
+        run: axiom doctor --json
+      - name: Harbor nop
+        if: inputs.command == 'harbor-smoke'
+        run: harbor run -p benchmarks/harbor-smoke -a nop -k 1 -o artifacts/harbor-nop -y
+      - name: Harbor oracle
+        if: inputs.command == 'harbor-smoke'
+        run: harbor run -p benchmarks/harbor-smoke -a oracle -k 1 -o artifacts/harbor-oracle -y
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: axiom-execution-${{ github.run_id }}
+          path: artifacts/
+          retention-days: 14
+

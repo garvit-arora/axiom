@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-25T03:47:06.859466+05:30",
+  "source": "local_measured_execution",
+  "summary": {
+    "repositories_analysed": 0,
+    "feature_candidates": 0,
+    "valid_contracts": 0,
+    "validated_compatibility_tasks": 1,
+    "tests_passed": 4,
+    "tests_failed": 0
+  },
+  "history": [
+    {
+      "id": "python-unit-20261125",
+      "label": "Unit suite",
+      "kind": "pytest",
+      "observed": 4,
+      "passed": 4,
+      "duration_seconds": 0.68,
+      "status": "passed"
+    },
+    {
+      "id": "c42064bb-b605-4afa-8417-599000f65c98",
+      "label": "Harbor nop",
+      "kind": "harbor_baseline",
+      "observed": 1,
+      "passed": 1,
+      "reward": 0.0,
+      "duration_seconds": 15.27,
+      "exceptions": 0,
+      "status": "passed"
+    },
+    {
+      "id": "335bca7c-3267-4b63-a9dc-3c5e26f3a730",
+      "label": "Harbor oracle",
+      "kind": "harbor_oracle",
+      "observed": 1,
+      "passed": 1,
+      "reward": 1.0,
+      "duration_seconds": 14.17,
+      "exceptions": 0,
+      "status": "passed"
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "harbor-smoke",
+      "classification": "compatibility_proof",
+      "schema": "1.4",
+      "harbor_version": "0.25.0",
+      "baseline_reward": 0.0,
+      "oracle_reward": 1.0,
+      "baseline_exceptions": 0,
+      "oracle_exceptions": 0,
+      "validated": true,
+      "submission_task": false
+    }
+  ]
+}

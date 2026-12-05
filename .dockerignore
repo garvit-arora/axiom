@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+.venv
+.harbor-venv
+.pytest_cache
+.ruff_cache
+apps/web/node_modules
+apps/web/.next
+artifacts
+workspaces
+**/__pycache__
+*.pyc
+*.log

@@ -1,5 +1,7 @@
 .env
 .env*.local
+*-firebase-adminsdk-*.json
+*service-account*.json
 .venv/
 .harbor-venv/
 __pycache__/

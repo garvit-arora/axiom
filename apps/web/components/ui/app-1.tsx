@@ -96,7 +96,9 @@ export function App1({ pageKey = "overview" }: { pageKey?: string }) {
         return;
       }
       try {
-        const token = await user.getIdToken();
+        // Force a refresh at the trust boundary so an old cached token is never
+        // sent after Firebase or deployment configuration changes.
+        const token = await user.getIdToken(true);
         const headers = { Authorization: `Bearer ${token}` };
         const session = await fetch(`${apiBase}/auth/session`, { cache: "no-store", headers });
         if (!session.ok) {
